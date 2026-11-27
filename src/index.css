@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Speed";
+  src: local("Speed"), local("Speed Regular"), local("Speed-Regular"), local("Speed Bold");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Speed", "Barlow Condensed", "Chakra Petch", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #0F172A;
+    color: #F8FAFC;
+    scroll-padding-top: 112px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Speed", "Barlow Condensed", "Chakra Petch", sans-serif;
+    font-style: italic;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes liveGlow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(240, 6, 0, 0.7);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 6px rgba(240, 6, 0, 0);
+  }
+}
+
+.live-pulse-dot {
+  animation: liveGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes tickerMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMarquee 36s linear infinite;
+}
+
+.ticker-marquee-container:hover .ticker-marquee-track,
+.ticker-marquee-container:focus-within .ticker-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-pulse-dot {
+    animation: none;
+  }
+  .ticker-marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle horizontal scrollbar for score ticker & mobile tables */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 5px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
+}

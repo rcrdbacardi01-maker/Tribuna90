@@ -1,0 +1,6 @@
+{
+  "name": "Tribuna 90 — Portal Digital de Desporto",
+  "description": "Portal digital de jornalismo desportivo em português de Portugal com notícias de última hora, reportagens, resultados ao vivo, estatísticas, prognósticos e quiz interativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
